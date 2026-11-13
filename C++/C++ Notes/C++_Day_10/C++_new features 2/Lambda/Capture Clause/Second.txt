@@ -1,0 +1,29 @@
+#include<iostream>
+#include<functional>
+using namespace std;
+
+
+class GeneratedClass
+{
+private:
+    int& a;
+
+public:
+    GeneratedClass(int& a) : a(a) {}
+
+    void operator()() const
+    {
+        cout << a << endl;
+        a = 500;
+    }
+};
+
+int main()
+{
+    int maindata = 100;
+    GeneratedClass obj1(maindata);
+    obj1();
+    maindata = 500;
+    obj1();
+    cout << "At the end maindata is\t" << maindata << endl;
+}

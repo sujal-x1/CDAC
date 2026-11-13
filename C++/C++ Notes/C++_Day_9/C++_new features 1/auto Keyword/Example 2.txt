@@ -1,0 +1,20 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main()
+{
+    vector<int> v = { 10, 20, 30, 40 };
+
+    for (int x : v)
+    {
+        cout << x << endl;
+    }
+    cout << endl;
+
+// Here, auto automatically deduces x as int.
+    for (auto x : v)
+    {
+        cout << x << endl;
+    }
+}

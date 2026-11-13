@@ -1,0 +1,138 @@
+Assignments day1
+
+
+////Q1
+//#include <iostream>
+//using namespace std;
+//
+//int main()
+//{
+//    int num = 20;
+//    int* ptr = &num;
+//
+//    cout << *ptr;
+//
+//    ptr++;
+//    ptr++;
+//
+//    cout << *ptr;
+//
+//    return 0;
+//}
+
+
+//Q2
+//#include <iostream>
+//using namespace std;
+//
+//int main()
+//{
+//    int num1, num2;
+//    cout << "Enter 2 numbers: ";
+//    cin >> num1 >> num2;
+//
+//    int* ptr1, * ptr2;
+//    ptr1 = &num1;
+//    ptr2 = &num2;
+//
+//    cout << "Sum: "<<*ptr1+*ptr2<<endl;
+//
+//    cout << "Difference: " << *ptr1 - *ptr2 << endl;
+//
+//    cout << "Product: " << *ptr1 * *ptr2 << endl;
+//
+//    cout << "Quotient: " << *ptr1 / (*ptr2) << endl;
+//
+//    return 0;
+//}
+
+//Q3
+#include<iostream>
+using namespace std;
+//int main()
+//{
+//	int num1, num2;
+//    cout << "Enter 2 numbers: ";
+//    cin >> num1 >> num2;
+//
+//    int* ptr1, * ptr2;
+//    ptr1 = &num1;
+//    ptr2 = &num2;
+//
+//    int temp;
+//
+//    temp = *ptr1;
+//    *ptr1 = *ptr2;
+//    *ptr2 = temp;
+//
+//    cout << endl << num1 << num2;
+//
+//	return 0;
+//}
+
+//Q4
+//void swap(int* ptr1, int* ptr2)
+//{
+//    int temp = *ptr1;
+//    *ptr1 = *ptr2;
+//    *ptr2 = temp;
+//}
+//
+//int main()
+//{
+//    int num1, num2;
+//    cout << "Enter 2 numbers: ";
+//    cin >> num1 >> num2;
+//
+//    swap(&num1, &num2);
+//
+//    cout << endl << num1 << num2;
+//
+//    return 0;
+//}
+
+//Q5
+//int main()
+//{
+//    void disp1(int, int*);
+//
+//    int  a = 10;
+//    int  b = 20;
+//
+//    disp1(a, &b);
+//
+//    return 0;
+//}
+//
+//void disp1(int a, int* b)
+//{
+//    *b = 1;
+//    cout << a << " " << *b;
+//}
+
+
+//int main()
+//{
+//	void disp1(int k);
+//	int disp2(char*);
+//	void disp3();
+//	double* disp4(char ch);
+//
+//	void (*ptr)(int);
+//	int (*ptr2)(char*);
+//	void(*ptr3)();
+//	double* (*ptr4)(char);
+//
+//    return 0;
+//}
+
+//Q6
+int main()
+{
+	cout << "Enter nos you wanna store: ";
+	int n;
+	cin >> n;
+	int* arr = new int[n];
+
+	return 0;
+}

@@ -1,0 +1,45 @@
+/*
+combination of capture by value and by reference.
+
+compiler generated class in this case would be:
+
+
+class GeneratedClass
+{
+private:
+    int a;
+    int& b;
+    int& c;
+
+public:
+    GeneratedClass(int x, int& y, int& z)
+        : a(x), b(y), c(z)
+    {
+    }
+
+    void operator()() const
+    {
+        cout << a << "\t" << b << "\t" << c << endl;
+
+        b += 5;
+        c = 60;
+    }
+};
+*/
+
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int a = 10, b = 20, c = 30;
+
+    auto mymethod = [=, &b]()
+    {
+        cout << a << "\t" << b << "\t" << c << endl;
+    };
+
+    mymethod();
+
+    return 0;
+}

@@ -1,0 +1,4 @@
+In C++, const_cast is used exclusively to add or remove the const (or volatile) qualifier from a variable.
+
+A common legitimate use case is when you need to pass a const variable into an older or poorly designed third-party function that takes a non-const pointer, even though it never actually modifies the underlying data.
+

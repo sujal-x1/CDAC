@@ -1,0 +1,39 @@
+Why do we type cast with char* when we use read and write methods?
+
+Ans:-
+
+Because read() works with "raw bytes", not with objects.
+
+Its signature is conceptually:
+
+
+istream& read(char* buffer, streamsize count);
+
+
+So read() expects:
+
+	address of memory buffer
+	as a char*
+	because char* is treated as raw byte pointer in C++
+
+Now e1 is an object of type emp, but read() does not know what emp is.
+
+So we give:
+
+(char*)&e1
+
+
+which means:
+
+ "Treat memory of object e1 as a sequence of bytes, and fill those bytes from file."
+
+Same for write:
+
+o.write((char*)&e, sizeof(e));
+
+
+means:
+
+	Take memory occupied by e and write its raw bytes into file.
+
+So the cast is needed because read() / write() deal with bytes (char*), not user-defined objects.

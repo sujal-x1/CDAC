@@ -1,0 +1,28 @@
+/*
+Safe use with non-const objects
+*/
+
+
+#include <iostream>
+using namespace std;
+
+enum class Color    // was introduced in C++11
+{
+    RED,
+    GREEN,
+    BLUE
+};
+
+enum font
+{
+    PLAIN,BOLD,ITALIC
+};
+
+int main()
+{
+    //cout << Color::RED << endl;  // enum class members are not int
+    cout << font::ITALIC << endl;  // will print  2
+    // To obtain the integer value, use static_cast<int>(Color::RED).
+    cout << static_cast<int>(Color::GREEN) << endl;  // will print 1
+}
+

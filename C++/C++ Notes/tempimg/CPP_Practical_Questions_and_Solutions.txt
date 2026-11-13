@@ -1,0 +1,1419 @@
+C++ PRACTICAL QUESTION BANK WITH SOLUTIONS
+==========================================
+
+Note:
+- Questions are arranged from 1 to 22.
+- Solutions supplied by the student are retained as provided.
+- Solutions are added for unanswered questions.
+- Q18 uses this definition of Special Number: sum of digits + product of digits = original number.
+
+============================================================
+Q1) DYNAMIC MEMORY ALLOCATION
+============================================================
+
+Question:
+Allocate memory for 1 int and store 420 inside. Now release it.
+Allocate memory for 10 characters on heap, store 10 characters, display them and release that memory.
+
+Solution:
+
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    // Allocate memory for one integer
+    int* intigerm = new int(420);
+
+    cout << *intigerm << endl;
+
+    // Release integer memory
+    delete intigerm;
+    intigerm = nullptr;
+
+    // Allocate memory for 10 characters
+    char* name = new char[10]{'a', 'b', 'c', 'd', 'e',
+                              'f', 'g', 'h', 'i', 'j'};
+
+    // Display all 10 characters
+    for (int i = 0; i < 10; i++)
+    {
+        cout << name[i] << endl;
+    }
+
+    // Release array memory
+    delete[] name;
+    name = nullptr;
+
+    return 0;
+}
+
+
+============================================================
+Q2) COPY CONSTRUCTOR AND COPY ASSIGNMENT
+============================================================
+
+Question:
+Define a class to meet the following requirements:
+
+First f1("hello", "welcome");
+f1.disp();
+
+First f2 = f1;
+f2.disp();
+
+First f3;
+f3 = f1;
+f3.disp();
+
+Make sure neither memory leak nor dangling pointer arises in the code.
+
+Solution (original supplied code):
+
+#include <iostream>
+using namespace std;
+
+class First {
+    char* f;
+    char* s;
+public:
+    //default constr
+    First() {
+        f = NULL;
+        s = NULL;
+    }
+
+    //param constr
+    First(const char* ch, const char* er) {
+        f = new char[strlen(ch) + 1];
+        strcpy(f, ch);
+
+        s = new char[strlen(er) + 1];
+        strcpy(s, er);
+        cout << "in param constr" << endl;
+    }
+
+    //cpy constr
+    First(const First& ref) {
+        f = new char[strlen(ref.f) + 1];
+        strcpy(f, ref.f);
+
+        s = new char[strlen(ref.s) + 1];
+        strcpy(s, ref.s);
+        cout << "in cpy constr" << endl;
+    }
+
+    //copyasign
+    First operator=(const First& ref) {
+        if (this != &ref) {
+            delete[]f;
+            delete[]s;
+
+            f = new char[strlen(ref.f) + 1];
+            strcpy(f, ref.f);
+
+            s = new char[strlen(ref.s) + 1];
+            strcpy(s, ref.s);
+            cout << "in copy assign" << endl;
+        }
+        return *this;
+    }
+
+    // Display function
+    void disp() {
+        cout << f << " " << s << endl;
+    }
+
+    ~First() {
+        delete[]f;
+        delete[]s;
+        cout << "in destructor" << endl;
+    }
+};
+
+int main() {
+    First f1("hello", "welcome");
+    f1.disp();
+
+    First f2 = f1;
+    f2.disp();
+
+    First f3;
+    f3 = f1;
+    f3.disp();
+}
+
+
+============================================================
+Q3) VOTER CLASS USING DMA
+============================================================
+
+Question:
+Define a class Voter. Its members should be int id, char* name, char* address.
+Define input() and show() methods.
+
+Accept from the user how many voters he has.
+Depending upon that, allocate memory, invoke input() and get the data from the user.
+Now invoke show() for all the objects created.
+Make sure neither memory leak nor dangling pointer arises in the code.
+
+Solution (original supplied code):
+
+#include<iostream>
+using namespace std;
+
+class Voter
+{
+private:
+    int id;
+    char* name, * address;
+public:
+    Voter()
+    {
+        id = 0;
+        name = NULL;
+        address = NULL;
+    }
+    ~Voter()
+    {
+        delete[]name;
+        delete[]address;
+        cout << "In Voter destructor" << endl;
+    }
+    void input()
+    {
+        cout << "Enter id" << endl;
+        cin >> id;
+        cout << "enter name" << endl;
+        name = new char[20];
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cin.getline(name, 20);
+        cout << "enter address" << endl;
+        address = new char[30];
+        cin.getline(address, 30);
+     }
+    void show()
+    {
+        cout << id << "\t" << name << "\t" << address << endl;
+    }
+};
+int main()
+{
+    int count;
+    cout << "How many voters" << endl;
+    cin >> count;
+    Voter* v = new Voter[count];
+    cout << "now enter data of  " << count << " voters" << endl;
+    for (int i = 0; i < count; i++)
+    {
+        v[i].input();
+    }
+    cout << "Let's display all voters" << endl;
+    for (int i = 0; i < count; i++)
+    {
+        v[i].show();
+    }
+    cout << "Done using all voters details, now let's destroy them" << endl;
+    delete[]v;
+}
+
+
+============================================================
+Q4) OPERATOR OVERLOADING
+============================================================
+
+Question:
+For class Sample, demonstrate these operations:
+
+Sample s1(10), s2(20);
+s1 - 300
+s1 = 600
+int data = s1
+s1 + s2
+++s1
+s1++
+s1 += 20
+100 + s1
+cin >> s1
+cout << s1
+
+Solution (original supplied code):
+
+#include <iostream>
+using namespace std;
+
+class Sample {
+    int data;
+public:
+    Sample() {
+        data = 0;
+    }
+
+    Sample(int k) {
+        this->data = k;
+    }
+
+    // s1 - 300
+    Sample operator-(const Sample& ref) const {
+        return Sample(data - ref.data);
+    }
+
+    // s1 = 600
+    Sample& operator=(int k) {
+        data = k;
+        return *this;
+    }
+
+    // s1 + s2
+    Sample operator+(const Sample& ref) {
+        return Sample(data + ref.data);
+    }
+
+    Sample& operator++() {
+        ++data;
+        return *this;
+    }
+
+    // s1++ (Postfix)
+    Sample operator++(int) {
+        Sample temp(*this);
+        data++;
+        return temp;
+    }
+
+    // s1 += 20
+    Sample& operator+=(const Sample& ref) {
+        data += ref.data;
+        return *this;
+    }
+
+    // int data = s1
+    operator int() const {
+        return data;
+    }
+
+    // 100 + s1
+    friend Sample operator+(int k, const Sample& ref) {
+        return Sample(k + ref.data);
+    }
+
+    // cin >> s1
+    friend istream& operator>>(istream& in, Sample& ref) {
+        in >> ref.data;
+        return in;
+    }
+
+    // cout << s1
+    friend ostream& operator<<(ostream& out, const Sample& ref) {
+        out << ref.data;
+        return out;
+    }
+};
+
+int main() {
+    Sample s1(10);
+    Sample s2(20);
+
+    cout << "s1: " << s1 << endl;
+
+    s1 = 600;
+    cout << "s1 = 600: " << s1 << endl;
+
+    int data = s1;
+    cout << "int data = s1: " << data << endl;
+
+    Sample s3 = s1 + s2;
+    cout << "s1 + s2: " << s3 << endl;
+
+    ++s1;
+    cout << "++s1: " << s1 << endl;
+
+    s1++;
+    cout << "s1++: " << s1 << endl;
+
+    s1 += 20;
+    cout << "s1 += 20: " << s1 << endl;
+
+    Sample s4 = s1 - 300;
+    cout << "s1 - 300: " << s4 << endl;
+
+    Sample s5 = 100 + s1;
+    cout << "100 + s1: " << s5 << endl;
+
+    cout << "Enter a value: ";
+    cin >> s1;
+
+    cout << "Updated s1: " << s1 << endl;
+
+    return 0;
+}
+
+
+============================================================
+Q5) RTTI, VIRTUAL FUNCTION AND DYNAMIC_CAST
+============================================================
+
+Question:
+Demonstrate RTTI using:
+- A virtual or pure virtual function.
+- Child class addresses stored in parent class pointers.
+- A child class object accessed through a parent class reference.
+- An array of parent pointers storing addresses of child objects.
+- dynamic_cast.
+
+Solution (original supplied code):
+
+#include <iostream>
+using namespace std;
+
+class Animal {
+    char* name;
+
+public:
+    virtual void makesound() {
+        cout << "Animal sound" << endl;
+    }
+};
+
+class cat : public Animal {
+public:
+    void makesound() {
+        cout << "Meow mao" << endl;
+    }
+};
+
+int main() {
+    cat c1;
+    cat c2;
+
+    Animal* ptr[2];
+    Animal* ptr2 = &c1;
+
+    ptr[0] = &c1;
+    ptr[1] = &c2;
+
+    Animal& a = c1;
+
+    cat* cptr = dynamic_cast<cat*>(ptr2);
+    if (cptr != nullptr) {
+        cptr->makesound();
+    }
+}
+
+
+============================================================
+Q6) VEHICLE - PURE VIRTUAL FUNCTION AND RTTI
+============================================================
+
+Question:
+Create a base class Vehicle. Declare pure virtual function void start() in it.
+
+Define subclasses Car, Bike and Truck.
+Truck should have one extra function loadGoods().
+
+Create a global function void operate(Vehicle* v), which accepts a Vehicle pointer and invokes start() polymorphically.
+
+Inside this function, use RTTI with dynamic_cast to find out whether the object is a Truck.
+If it is a Truck, invoke start() and loadGoods().
+Otherwise, invoke only start().
+
+Solution (original supplied code):
+
+#include <iostream>
+using namespace std;
+
+class Vehicle {
+public:
+    virtual void start() = 0;
+    virtual ~Vehicle() = default;
+};
+
+class Truck : public Vehicle {
+public:
+    void start() {
+        cout << "Truck started" << endl;
+    }
+
+    void loadgoods() {
+        cout << "goods were loaded" << endl;
+    }
+};
+
+class Bike : public Vehicle {
+public:
+    void start() {
+        cout << "Bike started" << endl;
+    }
+};
+
+class Car : public Vehicle {
+public:
+    void start() {
+        cout << "Car started" << endl;
+    }
+};
+
+void operate(Vehicle* v) {
+    v->start();
+}
+
+int main() {
+    Car c1;
+    Bike b1;
+    Truck t1;
+
+    Vehicle* ptr[3];
+    ptr[0] = &c1;
+    ptr[1] = &b1;
+    ptr[2] = &t1;
+
+    for (int i = 0; i < 3; i++) {
+        Truck* t2 = dynamic_cast<Truck*>(ptr[i]);
+        if (t2 != nullptr) {
+            cout << i << endl;
+            t2->start();
+            t2->loadgoods();
+        }
+        else {
+            ptr[i]->start();
+        }
+    }
+}
+
+
+============================================================
+Q7) PAYMENT - DYNAMIC_CAST AND BAD_CAST
+============================================================
+
+Question:
+Create a base class Payment. Declare pure virtual function void processPayment() in it.
+
+Define subclasses CreditCard, UPI and NetBanking.
+UPI should have one extra function showTransactionId().
+
+Create a global function void execute(Payment& p), which accepts a Payment reference and invokes processPayment() polymorphically.
+
+Inside this function, use RTTI with dynamic_cast to find out whether the object is UPI.
+If it is UPI, invoke processPayment() and showTransactionId().
+Otherwise, invoke only processPayment().
+Also handle bad_cast exception.
+
+Solution (original supplied code):
+
+#include <iostream>
+using namespace std;
+
+class Payment {
+public:
+    virtual void processPayment() = 0;
+    virtual ~Payment() = default;
+};
+
+class Creditcard : public Payment {
+public:
+    void processPayment() {
+        cout << "credit card payment processed " << endl;
+    }
+};
+
+class Upi : public Payment {
+public:
+    void processPayment() {
+        cout << "Upi payment processed " << endl;
+    }
+
+    void showTransactionid() {
+        cout << " the transaction id of this payment was xx-yy-zx" << endl;
+    }
+};
+
+class Netbanking : public Payment {
+public:
+    void processPayment() {
+        cout << "Netbanking payment processed " << endl;
+    }
+};
+
+void execute(Payment& p) {
+    Upi* ut = dynamic_cast<Upi*>(&p);
+    if (ut != nullptr) {
+        try {
+            ut->processPayment();
+            ut->showTransactionid();
+        }
+        catch (bad_cast& e) {
+            cout << e.what() << endl;
+            cout << "bad casting exception" << endl;
+        }
+    }
+    else {
+        p.processPayment();
+    }
+}
+
+int main() {
+    Creditcard c1;
+    Upi u2;
+    Netbanking n3;
+
+    Payment* ptr1 = &c1;
+    Payment* ptr2 = &u2;
+    Payment* ptr3 = &n3;
+
+    execute(c1);
+    execute(u2);
+    execute(n3);
+}
+
+
+============================================================
+Q8) EMPLOYEE - ARRAY OF BASE CLASS POINTERS AND RTTI
+============================================================
+
+Question:
+Create a base class Employee. Declare pure virtual function void work() in it.
+
+Define subclasses Developer, Tester and Manager.
+Manager should have one extra function conductMeeting().
+
+Create an array of pointers to Employee having 3 elements.
+Store instances of child classes in this array.
+
+Traverse the array, find where the Manager object is stored using RTTI with dynamic_cast, and invoke conductMeeting() along with work().
+
+Solution:
+
+#include <iostream>
+using namespace std;
+
+class Employee {
+public:
+    virtual void work() = 0;
+    virtual ~Employee() = default;
+};
+
+class Developer : public Employee {
+public:
+    void work() override {
+        cout << "Developer is writing code" << endl;
+    }
+};
+
+class Tester : public Employee {
+public:
+    void work() override {
+        cout << "Tester is testing software" << endl;
+    }
+};
+
+class Manager : public Employee {
+public:
+    void work() override {
+        cout << "Manager is managing the team" << endl;
+    }
+
+    void conductMeeting() {
+        cout << "Manager is conducting a meeting" << endl;
+    }
+};
+
+int main() {
+    Developer d;
+    Tester t;
+    Manager m;
+
+    Employee* ptr[3];
+
+    ptr[0] = &d;
+    ptr[1] = &t;
+    ptr[2] = &m;
+
+    for (int i = 0; i < 3; i++) {
+        Manager* temp = dynamic_cast<Manager*>(ptr[i]);
+
+        if (temp != nullptr) {
+            cout << "Manager found at index: " << i << endl;
+            temp->work();
+            temp->conductMeeting();
+        }
+        else {
+            ptr[i]->work();
+        }
+    }
+
+    return 0;
+}
+
+
+============================================================
+Q9) FRIEND CLASS - ACCESSING PRIVATE DATA
+============================================================
+
+Question:
+Do not change the order of the following class declarations.
+
+class B
+{
+    int y;
+    void disp2() { how will you access x here? }
+};
+
+class A
+{
+    int x;
+    void disp1() {}
+};
+
+Solution:
+
+#include <iostream>
+using namespace std;
+
+class A;  // Forward declaration
+
+class B {
+    int y;
+
+public:
+    B() {
+        y = 20;
+    }
+
+    void disp2(A& obj);
+};
+
+class A {
+    int x;
+
+public:
+    A() {
+        x = 10;
+    }
+
+    // B is allowed to access private members of A
+    friend class B;
+
+    void disp1() {
+        cout << "x = " << x << endl;
+    }
+};
+
+// Define B's function after class A is completely defined
+void B::disp2(A& obj) {
+    cout << "Accessing x from class B: " << obj.x << endl;
+}
+
+int main() {
+    A a;
+    B b;
+
+    a.disp1();
+    b.disp2(a);
+
+    return 0;
+}
+
+Explanation:
+1. A is forward declared because B is declared before A.
+2. B declares disp2(A&) but defines it after class A.
+3. friend class B; inside A gives all member functions of B access to private members of A.
+4. Therefore, B::disp2() can access obj.x.
+
+
+============================================================
+Q10) OPERATOR OVERLOADING OF SUBSCRIPT OPERATOR []
+============================================================
+
+Question:
+Given:
+
+class A
+{
+    private:
+        int* ptr;  // allocate memory inside heap
+        int len;
+        void disp() { }  // incomplete
+};
+
+While creating an object of the above class, pass an int array and its length.
+When disp() is called, it should display the whole array passed while creating the object.
+
+Also support:
+cout << ref1[1];
+ref1[0] = 1000;
+
+Solution (original supplied code):
+
+#include<iostream>
+using namespace std;
+
+class A
+{
+private:
+    int* ptr;
+    int len;
+public:
+    A(int* ptr, int len)
+    {
+        this->ptr = new int[len];
+        for (int i = 0; i < len; i++)
+        {
+            this->ptr[i] = ptr[i];
+        }
+        this->len = len;
+    }
+    void disp()
+    {
+        for (int i = 0; i < len; i++)
+        {
+            cout << ptr[i] << "\t";
+        }
+        cout << endl;
+    }
+    ~A()
+    {
+        delete[]ptr;
+        cout << "in destructor" << endl;
+    }
+    int& operator[](int index)
+    {
+        static int val = 0;
+        if (index >= 0 && index < len)
+        {
+            return ptr[index];
+        }
+        throw out_of_range("Illegal index");
+    }
+};
+
+int main()
+{
+    int arr[] = { 10,20,30,40,50 };
+    A ref1(arr,5);
+    ref1.disp();
+    try
+    {
+        cout << "First number is\t" << ref1[0] << endl;
+        cout << "let's change the 2nd element" << endl;
+        ref1[2] = 500;
+        //ref1[6] = 800;
+    }
+    catch (out_of_range& o)
+    {
+        cout <<"The problem is\t"<< o.what() << endl;
+    }
+    ref1.disp();
+}
+
+
+============================================================
+Q11) CALL BY VALUE
+============================================================
+
+Question:
+Show call by value method and prove that the original value inside main does not get changed.
+
+Solution:
+
+#include <iostream>
+using namespace std;
+
+void change(int x) {
+    x = 100;
+    cout << "Inside function: " << x << endl;
+}
+
+int main() {
+    int num = 10;
+
+    cout << "Before function call: " << num << endl;
+
+    change(num);
+
+    cout << "After function call: " << num << endl;
+
+    return 0;
+}
+
+Output:
+Before function call: 10
+Inside function: 100
+After function call: 10
+
+Explanation:
+A copy of num is passed to the function. Changes made to x do not affect the original num.
+
+
+============================================================
+Q12) CALL BY ADDRESS
+============================================================
+
+Question:
+Show call by address method and prove that the original value inside main gets changed.
+
+Solution:
+
+#include <iostream>
+using namespace std;
+
+void change(int* x) {
+    *x = 100;
+    cout << "Inside function: " << *x << endl;
+}
+
+int main() {
+    int num = 10;
+
+    cout << "Before function call: " << num << endl;
+
+    change(&num);
+
+    cout << "After function call: " << num << endl;
+
+    return 0;
+}
+
+Output:
+Before function call: 10
+Inside function: 100
+After function call: 100
+
+Explanation:
+The address of num is passed to the function. Using the pointer, the function modifies the original variable.
+
+
+============================================================
+Q13) CALL BY REFERENCE
+============================================================
+
+Question:
+Show call by reference method and prove that the original value inside main gets changed.
+
+Solution:
+
+#include <iostream>
+using namespace std;
+
+void change(int& x) {
+    x = 100;
+    cout << "Inside function: " << x << endl;
+}
+
+int main() {
+    int num = 10;
+
+    cout << "Before function call: " << num << endl;
+
+    change(num);
+
+    cout << "After function call: " << num << endl;
+
+    return 0;
+}
+
+Output:
+Before function call: 10
+Inside function: 100
+After function call: 100
+
+Explanation:
+A reference variable x becomes another name for num. Therefore, changes to x directly modify num.
+
+
+============================================================
+Q14) CONVERSION FROM METRE TO KILOMETRE USING ASSIGNMENT
+============================================================
+
+Question:
+
+class kmtr
+{
+    int unit;
+    void disp() { cout << unit; }
+};
+
+class Mtr
+{
+    int unit;
+    void disp() { cout << unit; }
+};
+
+Inside main:
+
+kmtr first(20);
+Mtr second(40000);
+
+first.disp();   // 20
+second.disp();  // 40000
+
+first = second; // conversion
+
+first.disp();   // 40
+
+Solution (original supplied code):
+
+#include<iostream>
+using namespace std;
+
+class mtr;
+
+class kmtr {
+    int unit;
+public:
+    kmtr(int k) {
+        unit = k;
+    }
+
+    void disp() {
+        cout << unit << endl;
+    }
+
+    void operator=(mtr& ref);
+};
+
+class mtr {
+    int un;
+public:
+    mtr(int k) {
+        un = k;
+    }
+
+    void disp() {
+        cout << un << endl;
+    }
+
+    int getnum() {
+        return un;
+    }
+};
+
+void kmtr::operator=(mtr& ref) {
+    this->unit = ref.getnum() / 1000;
+}
+
+int main() {
+    kmtr first(20);
+    mtr second(40000);
+
+    first.disp();
+    second.disp();
+
+    first = second;
+
+    first.disp();
+}
+
+
+============================================================
+Q15) FRIEND FUNCTION TO COMPARE TWO CLASSES
+============================================================
+
+Question:
+Class A contains int num1.
+Class B contains int num2.
+
+Write a friend function named check(), which checks:
+num1 > num2  -> returns 1
+num1 < num2  -> returns -1
+num1 == num2 -> returns 0
+
+In main:
+
+int data1, data2;
+cout << "enter two numbers" << endl;
+cin >> data1 >> data2;
+
+A one(data1);
+B two(data2);
+
+cout << check(one, two);
+
+Solution (original supplied code):
+
+#include<iostream>
+using namespace std;
+
+class B;
+
+class A {
+    int num1;
+public:
+    A() {
+        int num1 = 0;
+    }
+
+    A(int k) {
+        num1 = k;
+    }
+
+    friend int check(A, B);
+};
+
+class B : public A {
+    int num2;
+public:
+    B(int k) {
+        num2 = k;
+    }
+
+    friend int check(A, B);
+};
+
+int check(A d1, B d2) {
+    if (d1.num1 > d2.num2) {
+        return 1;
+    }
+    else if (d1.num1 < d2.num2) {
+        return -1;
+    }
+    else {
+        return 0;
+    }
+}
+
+int main() {
+    int data1, data2;
+
+    cout << "enter two numbers" << endl;
+    cin >> data1 >> data2;
+
+    A one(data1);
+    B two(data2);
+
+    cout << check(one, two);
+}
+
+
+============================================================
+Q16) ARMSTRONG NUMBER
+============================================================
+
+Question:
+Accept a number and check whether it is an Armstrong number.
+
+Definition:
+An Armstrong number is a number equal to the sum of its digits, each raised to the power of the number of digits.
+
+Example:
+153 = 1^3 + 5^3 + 3^3
+153 = 1 + 125 + 27
+153 = 153
+
+Solution:
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int num, original, temp;
+    int digits = 0;
+    int sum = 0;
+
+    cout << "Enter a number: ";
+    cin >> num;
+
+    original = num;
+    temp = num;
+
+    // Count number of digits
+    while (temp > 0) {
+        digits++;
+        temp = temp / 10;
+    }
+
+    temp = num;
+
+    // Calculate sum of each digit raised to digits
+    while (temp > 0) {
+        int rem = temp % 10;
+        int power = 1;
+
+        for (int i = 1; i <= digits; i++) {
+            power = power * rem;
+        }
+
+        sum = sum + power;
+        temp = temp / 10;
+    }
+
+    if (sum == original) {
+        cout << "Armstrong number";
+    }
+    else {
+        cout << "Not an Armstrong number";
+    }
+
+    return 0;
+}
+
+Example:
+Input: 153
+Output: Armstrong number
+
+
+============================================================
+Q17) FIBONACCI SERIES
+============================================================
+
+Question:
+Accept the number of terms and display the Fibonacci series.
+
+Definition:
+In Fibonacci series, each next term is the sum of the previous two terms.
+
+Series:
+0 1 1 2 3 5 8 13 ...
+
+Solution:
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    int first = 0, second = 1, next;
+
+    cout << "Enter number of terms: ";
+    cin >> n;
+
+    for (int i = 1; i <= n; i++) {
+        cout << first << " ";
+
+        next = first + second;
+        first = second;
+        second = next;
+    }
+
+    return 0;
+}
+
+Example:
+Input: 7
+Output: 0 1 1 2 3 5 8
+
+
+============================================================
+Q18) SPECIAL NUMBER
+============================================================
+
+Question:
+Accept a number and check whether it is a Special Number.
+
+Definition used here:
+A number is a Special Number if the sum of its digits plus the product of its digits equals the original number.
+
+Example:
+59
+Sum = 5 + 9 = 14
+Product = 5 * 9 = 45
+Sum + Product = 14 + 45 = 59
+
+Therefore, 59 is a Special Number.
+
+Solution:
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int num, temp;
+    int sum = 0;
+    int product = 1;
+
+    cout << "Enter a number: ";
+    cin >> num;
+
+    temp = num;
+
+    while (temp > 0) {
+        int digit = temp % 10;
+
+        sum = sum + digit;
+        product = product * digit;
+
+        temp = temp / 10;
+    }
+
+    if (sum + product == num) {
+        cout << "Special Number";
+    }
+    else {
+        cout << "Not a Special Number";
+    }
+
+    return 0;
+}
+
+Example:
+Input: 59
+Output: Special Number
+
+Important:
+Some syllabi use a different definition of Special Number. Confirm the definition used by your trainer before the practical.
+
+
+============================================================
+Q19) PATTERN USING A SINGLE LOOP
+============================================================
+
+Question:
+Print the following pattern using a single loop:
+
+A
+A B
+A B C
+A B C D
+A B C D E
+
+Solution:
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int row = 1;
+    int col = 1;
+
+    for (int i = 1; i <= 15; i++) {
+        cout << char('A' + col - 1) << " ";
+
+        if (col == row) {
+            cout << endl;
+            row++;
+            col = 1;
+        }
+        else {
+            col++;
+        }
+    }
+
+    return 0;
+}
+
+
+============================================================
+Q20) REVERSE NUMBER PATTERN USING A SINGLE LOOP
+============================================================
+
+Question:
+Print the following pattern using a single loop:
+
+1
+2 1
+3 2 1
+4 3 2 1
+5 4 3 2 1
+
+Solution:
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int row = 1;
+    int col = 1;
+
+    for (int i = 1; i <= 15; i++) {
+        cout << row - col + 1 << " ";
+
+        if (col == row) {
+            cout << endl;
+            row++;
+            col = 1;
+        }
+        else {
+            col++;
+        }
+    }
+
+    return 0;
+}
+
+
+============================================================
+Q21) ALTERNATING 1 AND 0 PATTERN
+============================================================
+
+Question:
+Print the following pattern:
+
+1
+10
+101
+1010
+
+Solution:
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int row = 1;
+    int col = 1;
+
+    for (int i = 1; i <= 10; i++) {
+        if (col % 2 == 1) {
+            cout << "1";
+        }
+        else {
+            cout << "0";
+        }
+
+        if (col == row) {
+            cout << endl;
+            row++;
+            col = 1;
+        }
+        else {
+            col++;
+        }
+    }
+
+    return 0;
+}
+
+
+============================================================
+Q22) ALTERNATING 0 AND 1 TRIANGLE PATTERN
+============================================================
+
+Question:
+Print the following pattern:
+
+      1
+      01
+      101
+      0101
+
+Solution:
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int row = 1;
+    int col = 1;
+
+    for (int i = 1; i <= 10; i++) {
+        if ((row + col) % 2 == 0) {
+            cout << "1";
+        }
+        else {
+            cout << "0";
+        }
+
+        if (col == row) {
+            cout << endl;
+            row++;
+            col = 1;
+        }
+        else {
+            col++;
+        }
+    }
+
+    return 0;
+}
+
+
+======================== END OF QUESTION BANK ========================

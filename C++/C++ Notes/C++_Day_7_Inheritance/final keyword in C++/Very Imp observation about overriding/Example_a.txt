@@ -1,0 +1,35 @@
+/*
+
+with the use of "override" keyword you show your intent of
+overriding parent class method. But for that arguments of
+overriding method must match with overridden method.
+*/
+
+#include<iostream>
+using namespace std;
+class A
+{
+public:
+	virtual void disp()
+	{
+		cout << "in A virtual disp" << endl;
+	}
+};
+class B :public A
+{
+public:
+	void disp(int k) override  // error overriding method must have
+					// same arguments as overridden method
+	{
+		cout << "in disp of B with int\t"<<k<<endl;
+	}
+};
+int main()
+{
+	B obj;
+	cout << sizeof(obj) << endl;
+	obj.disp(10); // possible
+	// obj.disp();   // not possible
+	A* ptr = new B;
+	ptr->disp();  // possible
+}

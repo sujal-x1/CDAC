@@ -1,0 +1,29 @@
+/*
+Here, the compiler deduces:
+- a as int
+- b as double
+- c as char
+- d as const char* (after array-to-pointer conversion)
+
+Important: auto requires an initializer because 
+the compiler needs an expression from which 
+it can deduce the type.
+
+
+*/
+
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    auto a = 10;
+    auto b = 3.14;
+    auto c = 'A';
+    auto d = "Hello";
+
+    cout << a << endl;
+    cout << b << endl;
+    cout << c << endl;
+    cout << d << endl;
+}

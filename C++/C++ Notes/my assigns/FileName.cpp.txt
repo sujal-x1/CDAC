@@ -1,0 +1,198 @@
+#include <iostream>
+using namespace std;
+
+//1]
+//
+//class course {
+//public:
+//	virtual void fees() {
+//		cout << "Course fees are 1000" << endl;
+//	}
+//};
+//class DacCourse :public course {
+//public:
+//	void fees() {
+//		cout << "DAC Course fees are 2000" << endl;
+//	}
+//};
+//int main() {
+//	course* c = new course();
+//	c->fees();
+//	c = new DacCourse();
+//	c->fees();
+// delete c;
+//}
+
+
+//2]
+
+//class FourWheeler {
+//public:
+//	virtual void start() {
+//		cout << "FourWheeler started" << endl;
+//	}
+//};
+//class Qualis :public FourWheeler {
+//public:
+//	void start() {
+//		cout << "Qualis started" << endl;
+//	}
+//};
+//class Sumo :public FourWheeler {
+//public:
+//	void start(){
+//		cout<< "Sumo started" << endl;
+//	}
+//};
+//class Volvo :public FourWheeler {
+//public:
+//	void start(){
+//				cout << "Volvo started" << endl;
+//	}
+//};
+//
+//int main() {
+//	FourWheeler* r[] = {new Qualis(), new Sumo(), new Volvo()};
+//	for (FourWheeler* i:r) {
+//		i->start();
+//	}
+// delete[]r;
+//}
+
+
+//3]
+
+//class Subject {
+//public:
+//	virtual void maxmarks() = 0;
+//};
+//class Maths :public Subject {
+//	int marks;
+//public:
+//	Maths(int m) {
+//		marks = m;
+//	}
+//	void maxmarks() {
+//		cout << marks << endl;
+//	}
+//};
+//class History :public Subject {
+//	int marks;
+//public:
+//	History(int m) {
+//		marks = m;
+//	}
+//	void maxmarks() {
+//		cout << marks << endl;
+//	}
+//};
+//class English :public Subject {
+//	int marks;
+//public:
+//	English(int m) {
+//		marks = m;
+//	}
+//	void maxmarks() {
+//		cout << marks << endl;
+//	}
+//};
+//void show(Subject* ref){
+//	ref->maxmarks();
+//}
+//int main() {
+//	show(new Maths(88));
+//	show(new History(92));
+//	show(new English(80));
+//}
+ 
+
+//4]
+
+//class Subject {
+//public:
+//	virtual void maxmarks() = 0;
+//};
+//class Maths :public Subject {
+//	int marks;
+//public:
+//	Maths(int m) {
+//		marks = m;
+//	}
+//	void maxmarks() {
+//		cout << marks << endl;
+//	}
+//};
+//class History :public Subject {
+//	int marks;
+//public:
+//	History(int m) {
+//		marks = m;
+//	}
+//	void maxmarks() {
+//		cout << marks << endl;
+//	}
+//};
+//class English :public Subject {
+//	int marks;
+//public:
+//	English(int m) {
+//		marks = m;
+//	}
+//	void maxmarks() {
+//		cout << marks << endl;
+//	}
+//};
+//void show(Subject& ref){
+//	ref.maxmarks();
+//}
+//int main() {
+//	Maths m(88);
+//	History h(92);
+//	English e(80);
+//	show(m);
+//	show(h);
+//	show(e);
+//}
+
+
+
+//5]
+
+class Shape {
+public:
+	virtual void display() {
+		cout << "display on the convas" << endl;
+	}
+	virtual void draw() = 0;
+	virtual ~Shape() {
+		cout << "destructor called" << endl;
+	}
+};
+class Circle : public Shape {
+public:
+	void draw() {
+		cout << "circle drawn" << endl;
+	}
+};
+class Triangle : public Shape {
+public:
+	void draw() {
+		cout << "triangle drawn" << endl;
+	}
+};
+class Rectangle : public Shape {
+public: void draw() {
+	cout << "rectangle drawn" << endl;
+}
+};
+int main() {
+	Triangle t;
+	Circle c;
+	Rectangle r;
+	Shape* arr[3]= {&t,&c,&r};
+
+	for (Shape* i : arr) {
+		i->draw();
+		i->display();
+	}
+}

@@ -6,3 +6,35 @@ target/
 .project
 .settings/
 .idea/
+C++/C++ Soln/
+cdac-documents/
+
+# Visual Studio
+.vs/
+**/.vs/
+
+# Visual Studio build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# Compiled files
+*.obj
+*.o
+*.exe
+*.dll
+*.pdb
+*.ilk
+*.idb
+*.ipch
+*.tlog/
+*.db
+*.db-shm
+*.db-wal
+*.vsidx
+
+# Build logs
+*.log

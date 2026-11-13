@@ -1,0 +1,62 @@
+/*
+
+What happens?
+Node A
+
+Strong count = 2
+
+Mutual ownership
+
+Node B
+
+Strong count = 2
+
+
+Each node has one local shared_ptr owner 
+and one shared_ptr from the other node.
+
+When main() ends:
+1. Local pointer A is destroyed. 
+But Node A still has a strong reference from B->previous.
+2. Local pointer B is destroyed. 
+But Node B still has a strong reference from A->next.
+3. Both nodes still have a strong reference count of 1.
+4. Neither node gets destroyed!
+So, the destructors are never called. 
+This causes a memory leak.
+
+
+*/
+
+
+#include <iostream>
+#include <memory>
+using namespace std;
+
+class Node
+{
+public:
+    shared_ptr<Node> next;
+    shared_ptr<Node> previous;
+
+    Node()
+    {
+        cout << "Node created" << endl;
+    }
+
+    ~Node()
+    {
+        cout << "Node destroyed" << endl;
+    }
+};
+
+int main()
+{
+    shared_ptr<Node> A = make_shared<Node>();
+    shared_ptr<Node> B = make_shared<Node>();
+
+    A->next = B;       // A owns B
+    B->previous = A;   // B owns A
+
+    cout << "End of main" << endl;
+}

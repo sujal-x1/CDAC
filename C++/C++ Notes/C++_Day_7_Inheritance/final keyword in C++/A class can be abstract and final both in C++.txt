@@ -1,0 +1,16 @@
+/*
+
+This class is:
+
+abstract because it has at least one pure virtual function
+final because no class can inherit from it
+
+But such a combination usually has no practical use.
+
+*/
+
+class A final
+{
+public:
+    virtual void disp() = 0;
+};

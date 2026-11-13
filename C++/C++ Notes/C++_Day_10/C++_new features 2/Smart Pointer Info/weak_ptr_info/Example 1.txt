@@ -1,0 +1,76 @@
+/*
+Why do we use lock()?
+
+A weak_ptr cannot directly access the object using -> like a shared_ptr.
+We use:
+if (auto temp = auditor.lock())
+{
+    temp->display();
+}
+lock() tries to create a temporary shared_ptr.
+•	If the object still exists, 
+it returns a valid shared_ptr 
+and temporarily increases the strong count.
+
+•	If the object has already been destroyed, 
+it returns an empty shared_ptr.
+This is safe because lock() checks 
+and acquires ownership together.
+
+
+*/
+#include <iostream>
+using namespace std;
+
+class Document
+{
+public:
+    Document()
+    {
+        cout << "Document created" << endl;
+    }
+
+    ~Document()
+    {
+        cout << "Document destroyed" << endl;
+    }
+
+    void display()
+    {
+        cout << "Displaying document" << endl;
+    }
+};
+
+int main()
+{
+    shared_ptr<Document> dept1 = make_shared<Document>();
+
+    weak_ptr<Document> auditor = dept1;
+
+    cout << "Reference count: "
+        << dept1.use_count() << endl;
+
+    {
+        shared_ptr<Document> dept2 = dept1;
+
+        cout << "Reference count: "
+            << dept1.use_count() << endl;
+    }
+
+    cout << "Reference count: "
+        << dept1.use_count() << endl;
+
+    dept1.reset();
+
+    // Check whether the object still exists
+    if (auto temp = auditor.lock())
+    {
+        temp->display();
+    }
+    else
+    {
+        cout << "Document no longer exists" << endl;
+    }
+}
+
+

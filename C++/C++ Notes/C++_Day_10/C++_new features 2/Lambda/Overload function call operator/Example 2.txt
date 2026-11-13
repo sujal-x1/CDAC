@@ -1,0 +1,56 @@
+/*
+In C++,you cannot use this pointer 
+in a member initializer list.
+
+e.g.
+
+Display(int num) : this->num(num) {}  // error for "this"
+
+you can write:
+
+Display(int num) : num(num) {}
+
+Why does num(num) work?
+
+Here:
+- First num refers to the data member of the class.
+- Second num refers to the constructor parameter.
+
+The compiler understands this distinction 
+in a member initializer list.
+
+*/
+
+#include <iostream>
+using namespace std;
+
+class Display
+{
+    int num;
+
+public:
+    Display(int num) : num(num) {}
+
+    void operator()()const
+    {
+        cout << "Number = " << num << endl;
+    }
+    ~Display()
+    {
+        cout << "inside destructor\t" << num << endl;
+    }
+};
+
+void execute(const Display &obj)
+{
+    obj();
+}
+
+int main()
+{
+    Display d1(100);
+    execute(d1);
+    execute(Display(200));
+    cout << "done" << endl;
+    return 0;
+}

@@ -1,0 +1,6 @@
+Reinterpret_cast
+
+The reinterpret_cast is used to convert one pointer type into another unrelated pointer type.
+
+It performs no compile-time or runtime type checking during the conversion.
+It is mainly used for low-level memory manipulation and should be used with caution.

@@ -1,0 +1,16 @@
+Deduce means to figure out or determine something based on the available information.
+
+
+
+"When we use "auto", the compiler deduces the data type from the value assigned to the variable. In other words, the compiler automatically figures out the data type."
+
+Example:
+
+
+auto num = 10;
+
+
+Here, the compiler deduces that "num" is of type "int" because the value "10" is an integer.
+
+
+"Deduce means to find out something by examining the available information. Here, the compiler examines the assigned value and determines the variable's data type."

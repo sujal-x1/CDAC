@@ -1,0 +1,44 @@
+Scenario 1
+
+
+	Base
+virtual void disp()
+{
+}
+
+	Sub
+void disp() // this is overriding , by default "disp" is virtual
+{
+}
+
+
+Scenario 2
+
+
+	Base
+virtual void disp()
+{
+}
+
+	Sub
+void disp(int k) // this is method hiding , "disp" is not virtual here
+{
+}
+
+
+
+Scenario 3
+
+
+	Base
+virtual void disp()
+{
+}
+
+	Sub
+void disp(int k) overriding // we are trying to override , but here since arguments are different compiler gives error
+{
+}
+
+
+in all the cases if we create object of "Sub" class , compiler adds "vptr" which points to vtbl of Sub but vtbl of Sub points to "virtual void disp" of Base.

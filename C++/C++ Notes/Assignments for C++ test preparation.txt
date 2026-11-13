@@ -1,0 +1,360 @@
+1) allocate memory for 1 int and store 420 value inside. now release it.
+allocate memory for 10 characters on heap store 10 characters ,display them and release that memory.
+
+2) define a class to meet following requirements
+	First f1("hello","welcome");    f1.disp
+	First f2=f1;			f2.disp
+	First f3;
+	f3=f1				f3.disp
+make sure neither memory leak nor dangling pointer arises in the code
+
+
+3) define a class “Voter”,its members should be int id, char *name, char *address. 
+Define input() , show() methods
+
+Accept from user , how many voters he has .
+[DMA]				Depending upon that , allocate the memory,invoke input() and  get the data from user.
+Now invoke show method for all the objects created. make sure neither memory leak nor dangling pointer arises in the code
+
+
+Solution:
+
+#include<iostream>
+using namespace std;
+
+class Voter
+{
+private:
+    int id;
+    char* name, * address;
+public:
+    Voter()
+    {
+        id = 0;
+        name = NULL;
+        address = NULL;
+    }
+    ~Voter()
+    {
+        delete[]name;
+        delete[]address;
+        cout << "In Voter destructor" << endl;
+    }
+    void input()
+    {
+        cout << "Enter id" << endl;
+        cin >> id;
+        cout << "enter name" << endl;
+        name = new char[20];
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cin.getline(name, 20);
+        cout << "enter address" << endl;
+        address = new char[30];
+        cin.getline(address, 30);
+     }
+    void show()
+    {
+        cout << id << "\t" << name << "\t" << address << endl;
+    }
+};
+int main()
+{
+    int count;
+    cout << "How many voters" << endl;
+    cin >> count;
+    Voter* v = new Voter[count];
+    cout << "now enter data of  " << count << " voters" << endl;
+    for (int i = 0; i < count; i++)
+    {
+        v[i].input();
+    }
+    cout << "Let's display all voters" << endl;
+    for (int i = 0; i < count; i++)
+    {
+        v[i].show();
+    }
+    cout << "Done using all voters details, now let's destroy them" << endl;
+    delete[]v;
+}
+
+
+4) Sample s1(10)
+
+s1-300
+
+s1=600
+
+int data=s1
+s1+s2
+++s1
+s1++
+s1+=20
+100+s1
+
+cin>>s1
+cout<<s1
+
+5) RTTI
+	virtual or pure virtual function
+	collect child class addresses in parent pointer, child class object in parent reference, array of parent pointers storing addresses of child classes
+dynamic_cast
+
+
+6)
+
+Create a base class "Vehicle". Declare pure virtual function "void start()" in it.
+
+Define following subclasses for this class:
+
+	Car
+	Bike
+	Truck
+
+"Truck" class should have one extra function "loadGoods()".
+
+Create a global function "void operate(Vehicle* v)" which accepts pointer of type "Vehicle" so that it can invoke "start()" polymorphically.
+
+Inside this function, use RTTI with "dynamic_cast" to find out whether the object is of type "Truck".
+
+If object is "Truck", invoke both:
+
+ "start()"
+ "loadGoods()"
+
+Otherwise only invoke "start()".
+
+7)
+
+Create a base class "Payment". Declare pure virtual function "void processPayment()" in it.
+
+Define following subclasses for this class:
+
+ CreditCard
+ UPI
+ NetBanking
+
+"UPI" class should have one extra function "showTransactionId()".
+
+Create a global function "void execute(Payment& p)" which accepts reference of type "Payment" so that it can invoke "processPayment()" polymorphically.
+
+Inside this function, use RTTI with "dynamic_cast" to find out whether the object is of type "UPI".
+
+If object is "UPI", invoke both:
+
+ "processPayment()"
+ "showTransactionId()"
+
+Otherwise only invoke "processPayment()".
+
+Also handle "bad_cast" exception.
+
+
+
+8)
+
+Create a base class "Employee". Declare pure virtual function "void work()" in it.
+
+Define following subclasses for this class:
+
+	Developer
+	Tester
+	Manager
+
+"Manager" class should have one extra function "conductMeeting()".
+
+Create an array of pointers to "Employee" having 3 elements.
+
+In this array, store instances of child classes.
+
+Traverse the array, find out where exactly "Manager" object is stored using RTTI with "dynamic_cast", and invoke "conductMeeting()" function along with "work()" function.
+
+
+9)
+
+class B
+	int y;
+	void disp2() {  how will you access "x" here? }
+
+class A
+	int x;
+	void disp1(){}
+
+do not change the order of above classes
+
+10) Given
+
+class A
+{
+private:
+	int* ptr;  // allocate memory inside heap
+	int len;
+void disp(){  // incomplete }
+};
+
+while creating object of above class pass int array and its length
+make sure when you call disp , it should display the whole array which was passed while creating array
+also make sure you can perform following operations on the objects of class A
+	cout<<ref1[1];  // ref1 is assumed to be the object of A
+	ref1[0]=1000;
+
+Solution:
+
+#include<iostream>
+using namespace std;
+
+class A
+{
+private:
+    int* ptr;  // allocate memory inside heap
+    int len;
+public:
+    A(int* ptr, int len)
+    {
+        this->ptr = new int[len];
+        for (int i = 0; i < len; i++)
+        {
+            this->ptr[i] = ptr[i];
+        }
+        this->len = len;
+    }
+    void disp()
+    {
+        for (int i = 0; i < len; i++)
+        {
+            cout << ptr[i] << "\t";
+        }
+        cout << endl;
+    }
+    ~A()
+    {
+        delete[]ptr;
+        cout << "in destructor" << endl;
+    }
+    int& operator[](int index)
+    {
+        static int val = 0;
+        if (index >= 0 && index < len)
+        {
+            return ptr[index];
+        }
+        throw out_of_range("Illegal index");
+    }
+};
+
+int main()
+{
+    int arr[] = { 10,20,30,40,50 };
+    A ref1(arr,5);
+    ref1.disp();
+    try
+    {
+        cout << "First number is\t" << ref1[0] << endl;
+        cout << "let's change the 2nd element" << endl;
+        ref1[2] = 500;
+        //ref1[6] = 800;
+    }
+    catch (out_of_range& o)
+    {
+        cout <<"The problem is\t"<< o.what() << endl;
+    }
+    ref1.disp();
+}
+
+
+11) show call by value method and prove that original value inside main does not get changed
+
+12) show call by address method and prove that original value inside main gets changed
+
+13) show call by reference method and prove that original value inside main gets changed
+
+14) 
+class kmtr
+{
+	int unit;
+	void disp()
+	{
+		cout<<unit
+	}
+};
+
+class Mtr
+{
+	int unit;
+	void disp()
+	{
+		cout<<unit
+	}
+};
+
+inside main
+	Kmtr first(20);
+	Mtr second(40000);
+	first.disp();  // 20
+	second.disp(); // 40000
+	first=second;  // conversion
+	first.disp();  // 40
+
+
+15)
+
+class A
+   {
+      int num1;
+   };
+class B
+  {
+      int num2;
+  };
+write a friend function with the name "check",which will check whether 
+	num1 > num2  - returns 1
+	num1 < num2  - returns -1
+	num1 == num2  - returns 0
+
+in the main function achieve the following tasks:
+
+int data1,data2;
+cout<<"enter two numbers"<<endl;
+cin>>data1>>data2;
+A one(data1);
+B two(data2);
+cout<<check(one,two); // output should be either 1 or -1 or 0
+
+16)  Armstrong number
+
+17) fibonicii series
+
+18) special number 
+
+19)  using single loop
+ 
+A
+A B
+A B C
+A B C D
+A B C D E
+
+
+20)  using single loop
+
+1
+2 1
+3 2 1
+4 3 2 1
+5 4 3 2 1
+
+21)
+
+1
+10
+101
+1010
+
+22)
+
+      1
+      01
+      101
+      0101
+
+
+

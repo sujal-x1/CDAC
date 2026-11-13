@@ -1,0 +1,27 @@
+/*
+
+In C++, let's say you have a pointer to an integer int* . Now, you decide to reinterpret it as a pointer to a char*. By using reinterpret_cast<char*>(p), you're telling the compiler to treat the memory address pointed to by p as if it holds a char instead of an int. However, the actual data at that memory location hasn't changed; you're just interpreting it differently.
+
+*/
+
+#include <iostream>
+using namespace std;
+ 
+int main()
+{
+     int* p = new int(65);
+     char* ch = reinterpret_cast<char*>(p);
+     cout << *p << endl;
+     cout << *ch << endl;
+     cout << p << endl;
+     // because we are printing ch, which is a char*, 
+    // C++ tries to print it as a string starting 
+   // from that memory location i.e. 'A'.
+   cout << ch << endl;
+}
+
+In this example, "p" points to an integer, but by using reinterpret_cast<char*>, we reinterpret "p" as a pointer to a char. 
+
+
+
+

@@ -1,0 +1,88 @@
+/* in this example "noexcept" does not create any difference
+
+Why?
+
+1. v1.reserve(2) allocates enough capacity for at least two elements before either push_back() call.
+2. v1.push_back(move(m1)) calls the move constructor to create the first element in the vector.
+3. v1.push_back(move(m2)) calls the move constructor to create the second element.
+4. Because the vector already has sufficient capacity, inserting the second element does not require reallocation. Therefore, no existing vector element needs to be moved or copied to new storage.
+
+So, in both cases—with and without noexcept—you should observe:
+- Move constructor: 2 calls
+- Copy constructor: 0 calls
+
+*/
+
+
+
+#include <iostream>
+#include<vector>
+using namespace std;
+
+class MyClass
+{
+private:
+    int* ptr;
+public:
+    MyClass(int num)
+    {
+        ptr = new int(num);
+        cout << "inside MyClass parameterized constructor" << endl;
+    }
+    MyClass(const MyClass& ref)
+    {
+        this->ptr = new int(*ref.ptr);
+        cout << "inside MyClass copy constructor" << endl;
+    }
+    /*
+    noexcept means:
+
+        "This function is guaranteed not to throw any exceptions."
+    */
+
+    MyClass(MyClass&& ref)//noexcept   // move constructor always
+    {
+        cout << "Inside Move Constructor" << endl;
+        ptr = ref.ptr;
+        ref.ptr = nullptr;
+    }
+
+    void disp()
+    {
+        if (ptr != nullptr)
+            cout << *ptr << endl;
+        else
+            cout << "object is empty" << endl;
+    }
+    ~MyClass()
+    {
+        cout << "inside MyClass destructor" << endl;
+        delete ptr;
+    }
+};
+
+int main()
+{
+    MyClass m1(10), m2(20);
+    m1.disp();
+    m2.disp();
+    vector<MyClass> v1;
+    /*
+    we want to insert 2 objects in the vector
+    vector's capacity is decided as 2
+    we are inserting exactly 2 objects
+    vector doesn't need to relocate the memory
+    hence it will not make difference whether
+    we write "noexcept" or don't
+    */
+    v1.reserve(2);
+    v1.push_back(move(m1));
+    v1.push_back(move(m2));
+    cout << "data of m1 and m2 after push back is" << endl;
+    m1.disp(); // use of a moved from object m1
+    m2.disp();// use of a moved from object m2
+    cout << "data of vector after push back is" << endl;
+    v1[0].disp();
+    v1[1].disp();
+    return 0;
+}

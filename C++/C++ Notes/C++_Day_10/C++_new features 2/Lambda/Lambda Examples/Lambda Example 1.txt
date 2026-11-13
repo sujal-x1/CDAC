@@ -1,0 +1,84 @@
+/*
+
+A lambda expression causes the compiler to generate an unnamed class internally. This class contains an overloaded function-call operator operator().
+
+The compiler generates a separate, unique class for every lambda expression you write. It does not combine multiple lambda expressions into a single compiler-generated class.
+
+For example, if you write five lambda expressions, the compiler generates five different classes, even if all five lambda expressions have exactly the same parameter list and return type.
+
+e.g.
+suppose we write 5 different lambdas (even with the same argument)
+
+auto f1 = [](int x) { return x * x; };
+auto f2 = [](int x) { return x + x; };
+auto f3 = [](int x) { return x - x; };
+auto f4 = [](int x) { return x / 2; };
+auto f5 = [](int x) { return x % 2; };
+
+
+Conceptually, the compiler generates:
+
+- Class 1 → operator() performs multiplication.
+- Class 2 → operator() performs addition.
+- Class 3 → operator() performs subtraction.
+- Class 4 → operator() performs division.
+- Class 5 → operator() performs modulus.
+
+Even if all five lambda expressions have the same parameter list, they have five distinct compiler-generated class types.
+
+
+Every lambda expression has its own unique compiler-generated class. The compiler never combines two separate lambda expressions into one such class.
+
+*/
+
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    auto mymethod = [](int j){return j * j;};
+
+    cout << mymethod(5);
+    return 0;
+}
+
+/*
+
+The compiler creates an unnamed class with an overloaded function-call operator.
+
+Conceptually:
+
+class CompilerGeneratedClass
+{
+public:
+    int operator()(int j) const
+    {
+        return j * j;
+    }
+};
+
+
+and now you have given "mymethod" as a name to lambda
+
+so what compiler does is , it instantiates the call ( by invoking "no-arg constructor" of "CompilerGeneratedClass"  gives the name to that instance as "mymethod"
+
+Conceptually, it is similar to:
+
+	CompilerGeneratedClass mymethod;
+
+now in your code when you write:
+
+mymethod(5)
+
+so internally compiler invokes 
+
+    int operator()(int j) const
+    {
+        return j * j;
+    }
+
+this function call operator ,which returns 5*5  i.e. 25 which you display.
+
+*/
+
+is my explanation correct ?

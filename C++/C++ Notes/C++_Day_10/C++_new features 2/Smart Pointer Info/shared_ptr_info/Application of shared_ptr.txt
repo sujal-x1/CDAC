@@ -1,0 +1,63 @@
+/*
+
+Following example of shared_ptr is 
+multiple employees sharing access to the same company document.
+
+Suppose two departments need to access 
+the same document. 
+We don't want to delete the document 
+when one department finishes using it. 
+We should delete it only when nobody is using it.
+
+
+Where are the objects created?
+- dept1 – local variable, normally stored on the stack.
+- dept2 – local variable, normally stored on the stack.
+- Actual Document object – dynamically allocated memory, normally on the heap.
+- Shared ownership control block – dynamically allocated 
+memory, which maintains the reference count 
+and other ownership information.
+*/
+
+#include <iostream>
+#include <memory>
+using namespace std;
+
+class Document
+{
+public:
+    Document()
+    {
+        cout << "Document created" << endl;
+    }
+
+    ~Document()
+    {
+        cout << "Document destroyed" << endl;
+    }
+
+    void display()
+    {
+        cout << "Displaying company document" << endl;
+    }
+};
+
+int main()
+{
+    shared_ptr<Document> dept1 = make_shared<Document>();
+    cout << "After creating dept1" << endl;
+
+    {
+        shared_ptr<Document> dept2 = dept1;
+
+        cout << "Reference count: " << dept1.use_count() << endl;
+
+        dept2->display();
+    }
+
+    cout << "Reference count: " << dept1.use_count() << endl;
+
+    cout << "Department 2 has finished its work" << endl;
+
+    return 0;
+}

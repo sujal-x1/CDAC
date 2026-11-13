@@ -1,0 +1,25 @@
+#include <iostream>
+#include <map>
+using namespace std;
+
+int main()
+{
+    map<int, string> m;
+
+    m[1] = "Rahul";
+    m[2] = "Amit";
+    m[3] = "Priya";
+
+    for (map<int, string>::iterator itr = m.begin(); itr != m.end(); itr++)
+    {
+        cout <<"without auto\t"<< itr->first << "\t"
+            << itr->second << endl;
+    }
+    cout << endl;
+    for (auto itr = m.begin(); itr != m.end(); itr++)
+    {
+        cout <<"with auto\t" << itr->first <<"\t"
+            << itr->second << endl;
+    }
+
+}

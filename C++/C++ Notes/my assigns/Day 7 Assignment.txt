@@ -1,0 +1,333 @@
+Dynamic-Casting_Assignment_Harsh Sahu
+
+Question1.>
+#include <iostream>
+using namespace std;
+
+
+
+class Weapon {
+public:
+	virtual void attack() {
+		cout << "It is a weapon boi" << endl;
+	}
+};
+
+class Gun :public Weapon {
+public:
+	void attack() {
+		cout << "It's a gun boi" << endl;
+	}
+};
+
+class Sword :public Weapon {
+public:
+	void attack() {
+		cout << "It's a sword" << endl;
+	}
+};
+
+class Rifle :public Weapon {
+public:
+	void attack() {
+		cout << "It' a Rifle" << endl;
+	}
+
+	void chambering() {
+		cout << "loading a cartridge" << endl;
+	}
+};
+
+int main() {
+	Weapon* arr[] = {
+		new Gun(),new Sword(),new Rifle()
+	};
+
+	for (int i = 0;i < 3;i++) {
+		try {
+			Rifle& r = dynamic_cast<Rifle&>(*arr[i]);
+			r.chambering();
+		}
+		catch (bad_cast& a) {
+			cout << "BadCast Exception"<<endl;
+		}
+		arr[i]->attack();
+	}
+
+	return 0;
+}
+
+Question2.>
+
+#include <iostream>
+using namespace std;
+
+
+class Animal {
+public:
+	virtual void makeSound() = 0;
+};
+class Dog :public Animal {
+public:
+	void makeSound() {
+		cout << "Dog makeSound" << endl;
+	}
+};
+
+class Cat :public Animal {
+public:
+	void makeSound() {
+		cout << "cat makeSound" << endl;
+	}
+};
+
+class Tiger :public Animal {
+public:
+	void makeSound() {
+		cout << "Tiger makeSound" << endl;
+	}
+	void hunting() {
+		cout << "Tiger is hunting"<<endl;
+	}
+};
+
+void perform(Animal* ptr) {
+	Tiger* p = dynamic_cast<Tiger*>(ptr);
+	if (p) {
+		p->hunting();
+	}
+	ptr->makeSound();
+}
+int main() {
+	Dog d;
+	Cat c;
+	Tiger t;
+	perform(&d);
+	perform(&c);
+	perform(&t);
+	return 0;
+}
+
+
+
+Question3.>
+
+#include <iostream>
+using namespace std;
+
+
+class Cricket {
+public:
+	virtual void play() {
+		cout << "playing cricket";
+	}
+};
+
+class FiftyOver :public Cricket {
+public :
+	void play() {
+		cout << "It's a Fifty over match" << endl;
+	}
+};
+
+class Test :public Cricket {
+public:
+	void play() {
+		cout << "It's a test match"<<endl;
+	}
+	void daywise_summary() {
+		cout << "Daywise summary" << endl;
+	}
+};
+
+class TwentyOver :public Cricket {
+public:
+	void play() {
+		cout << "It's a t20 match" << endl;
+	}
+};
+
+void doit(Cricket *ptr) {
+	Test* p = dynamic_cast<Test*>(ptr);
+	if (p) {
+		p->daywise_summary();
+	}
+	ptr->play();
+}
+int main() {
+
+	Test t;
+	FiftyOver f;
+	TwentyOver tw;
+
+	doit(&t);
+	doit(&f);
+	doit(&tw);
+	return 0;
+}
+
+Question4.>
+#include <iostream>
+using namespace std;
+
+
+class Cricket {
+public:
+	virtual void play() = 0;
+};
+
+class FiftyOver :public Cricket {
+public:
+	void play() {
+		cout << "It's a Fifty over match" << endl;
+	}
+};
+
+class Test :public Cricket {
+public:
+	void play() {
+		cout << "It's a test match" << endl;
+	}
+	void daywise_summary() {
+		cout << "Daywise summary" << endl;
+	}
+};
+
+class TwentyOver :public Cricket {
+public:
+	void play() {
+		cout << "It's a t20 match" << endl;
+	}
+};
+
+int main() {
+	Cricket* arr[] = { new FiftyOver(),new Test(),new TwentyOver() };
+	for (int i = 0;i < 3;i++) {
+		try {
+			Test& p = dynamic_cast<Test&>(*arr[i]);
+			p.daywise_summary();
+		}
+		catch (bad_cast& a) {
+			cout << "BadCast Exception";
+		}
+
+		arr[i]->play();
+
+	}
+	
+	return 0;
+}
+
+
+
+Question4.>
+#include<iostream>
+using namespace std;
+
+class StorageDevice {
+public:
+	virtual void store() {
+		cout<<"Storage store" << endl;
+	};
+
+};
+
+class HardDisk :public StorageDevice {
+public:
+	void store() {
+		cout << "Buy HardDisk" << endl;
+	};
+};
+
+class CD :public StorageDevice {
+public:
+	void store() {
+		cout << "Buy CD" << endl;
+	};
+};
+
+class PenDrive :public StorageDevice {
+public:
+	void store() {
+		cout << "Buy PenDrive" << endl;
+	};
+};
+
+void perform(StorageDevice& ref) {
+
+
+	try {
+		PenDrive& temp = dynamic_cast<PenDrive&>(ref);
+		temp.store();
+	}
+	catch (bad_cast& a) {
+		cout << "BadCast Exception";
+	}
+	ref.store();
+};
+int main() {
+	HardDisk h;
+	CD c;
+	PenDrive p;
+	perform(h);
+	perform(c);
+	perform(p);
+
+	return 0;
+}
+
+Question6.>
+
+#include <iostream>
+using namespace std;
+
+class Subject {
+public:
+	virtual void maxmarks() = 0;
+};
+
+class Maths :public Subject {
+public:
+	void maxmarks() {
+		cout << "Max Marks of Math is 100" << endl;
+	}
+};
+
+class History :public Subject {
+public:
+	void maxmarks() {
+		cout << "Max Marks of History is 100" << endl;
+	}
+};
+class English :public Subject {
+public:
+	void maxmarks() {
+		cout << "Max Marks of English is 100" << endl;
+	}
+};
+
+
+int main() {
+	Subject* arr[] = {
+		new English(),
+		new Maths(),
+		new History()
+	};
+
+	for (int i = 0;i < 3;i++) {
+		try {
+			History& temp = dynamic_cast<History&>(*arr[i]);
+			temp.maxmarks();
+		}
+		catch (bad_cast& a) {
+			cout << "BadCast Exception " << endl;
+		}
+
+		
+	}
+
+	delete[] arr;
+
+	return 0;
+}
+

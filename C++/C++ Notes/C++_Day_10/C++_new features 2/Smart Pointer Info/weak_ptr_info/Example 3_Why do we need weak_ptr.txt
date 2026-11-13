@@ -1,0 +1,62 @@
+/*
+With weak_ptr – solution
+
+We make only one change:
+- A owns B using shared_ptr.
+- B refers back to A using weak_ptr.
+
+
+When main() ends:
+1. Local pointer B is destroyed. 
+Node B is still owned by A->next.
+
+2. Local pointer A is destroyed. 
+Node A has no remaining strong owners, so it is destroyed.
+
+3. When Node A is destroyed, 
+its next shared_ptr is destroyed.
+
+4. This releases Node B, so Node B is also destroyed.
+Both destructors are called
+
+
+Summary:
+
+If an object is owned by at least one shared_ptr, 
+it will not be destroyed.
+If an object is referred to only by weak_ptr objects, 
+it can be destroyed because weak_ptr 
+does not keep the object alive.
+*/
+
+#include <iostream>
+#include <memory>
+using namespace std;
+
+class Node
+{
+public:
+    shared_ptr<Node> next;
+    weak_ptr<Node> previous;  // Changed here
+
+    Node()
+    {
+        cout << "Node created" << endl;
+    }
+
+    ~Node()
+    {
+        cout << "Node destroyed" << endl;
+    }
+};
+
+int main()
+{
+    shared_ptr<Node> A = make_shared<Node>();
+    shared_ptr<Node> B = make_shared<Node>();
+
+    A->next = B;       // A owns B
+    B->previous = A;   // B observes A
+
+    cout << "End of main" << endl;
+}

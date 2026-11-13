@@ -1,0 +1,29 @@
+#include <iostream>
+using namespace std;
+
+class Sample
+{
+private:
+    int num;
+public:
+    Sample(int num)
+    {
+        this->num = num;
+    }
+    int getNum()
+    {
+        return num;
+    }
+    void operator()()
+    {
+        cout << "displaying\t" << num << endl;
+    }
+};
+
+int main()
+{
+    Sample s1(100);
+    cout << s1.getNum() << endl;
+    s1();   // s1.operator()();  internal representation
+    return 0;
+}

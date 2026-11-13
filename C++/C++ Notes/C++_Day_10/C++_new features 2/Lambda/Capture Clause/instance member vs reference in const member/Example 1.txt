@@ -1,0 +1,29 @@
+#include <iostream>
+using namespace std;
+
+class Sample
+{
+    int num = 0;
+    int& ref;
+
+public:
+    Sample(int y,int& x) : ref(x),num(y) {}
+
+    void display() const
+    {
+        cout << "num is\t" << num << endl;
+        cout << "ref is\t" << ref << endl;
+        // num++;  // Error
+        ref++;     // Works
+    }
+};
+
+int main()
+{
+    int data = 100;
+    cout << "data before call is\t" << data << endl;
+    Sample s1(200, data);
+    s1.display();
+    cout << "data after call is\t" << data << endl;
+    return 0;
+}

@@ -1,0 +1,50 @@
+// Lambda Closure by reference
+
+/*
+
+What we have is:
+
+int a = 10;
+auto mymethod = [&a]() {a = 25; };
+
+mymethod();
+
+cout<<a<<endl;
+
+Output:
+25
+
+
+Conceptually, the generated class behaves as if it stores a reference to the original variable rather than an independent copy.
+
+class GeneratedClass
+{
+private:
+    int& a;
+
+public:
+    GeneratedClass(int& a) : a(a) {}
+
+    void operator()() const
+    {
+        a=25;
+    }
+};
+
+*/
+
+#include<iostream>
+using namespace std;
+
+
+int main()
+{
+	int a = 10;
+	auto mymethod = [&a]() {a = 25; };
+	cout << "Value of a before lambda call is\t" << a << endl;
+	mymethod();
+	cout << "Value of a after lambda call is\t" << a << endl;
+
+	//auto mymethod = [a]() {a = 25; };// expression must be lvalue
+	
+}

@@ -1,0 +1,102 @@
+#include <iostream>
+#include <string>
+#include <cstring>
+using namespace std;
+
+class string_view
+{
+private:
+    const char* ptr;
+    size_t length;
+
+public:
+
+    // Default constructor
+    string_view()
+    {
+        ptr = nullptr;
+        length = 0;
+    }
+
+    // Constructor accepting const char*
+    string_view(const char* p)
+    {
+        ptr = p;
+        length = strlen(p);
+    }
+
+    // Constructor accepting string object
+    string_view(const string& s)
+    {
+        ptr = s.data();
+        length = s.size();
+    }
+
+    // Copy constructor
+    string_view(const string_view& ref)
+    {
+        ptr = ref.ptr;
+        length = ref.length;
+    }
+    // Assignment operator accepting character pointer
+    MyStringView& operator=(const char* p)
+    {
+      ptr = p;
+      length = strlen(p);
+      return *this;
+    }
+
+	//Assignment operator accepting string object
+	string_view& operator=(const string& s)
+	{
+    		ptr = s.data();
+    		length = s.size();
+    		return *this;
+	}
+    // Assignment operator accepting string_view itself
+    string_view& operator=(const string_view& ref)
+    {
+        ptr = ref.ptr;
+        length = ref.length;
+        return *this;
+    }
+
+MyStringView substr(size_t pos, size_t count) const
+{
+    if (pos > length)
+        throw out_of_range("Invalid position");
+
+    size_t newLength = min(count, length - pos);
+
+    MyStringView temp;
+
+    temp.ptr = ptr + pos;
+    temp.length = newLength;
+
+    return temp;
+}
+    void display()
+    {
+        cout.write(ptr, length);
+        cout << endl;
+    }
+};
+
+int main()
+{
+    string s("Abc");
+
+    string_view sv1 = s;       // Constructor accepting string
+
+    string_view sv2 = "Hello"; // Constructor accepting const char*
+
+    string_view sv3 = sv1;     // Copy constructor
+
+    string_view sv4;
+    sv4 = sv1;                  // Assignment operator
+
+    sv1.display();
+    sv2.display();
+    sv3.display();
+    sv4.display();
+}

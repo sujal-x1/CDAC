@@ -1,0 +1,41 @@
+/*
+
+compiler generated class
+
+class SomeGeneratedClass
+{
+public:
+    int operator()(int j) const
+    {
+        return j * j;
+    }
+};
+
+
+And the compiler effectively does something similar to:
+SomeGeneratedClass mymethod1;
+
+cout << mymethod1(20);
+
+
+*/
+
+
+
+#include<iostream>
+#include<functional>
+using namespace std;
+
+int sqr(int k)
+{
+	return k * k;
+}
+int main()
+{
+	cout << sqr(10) << endl;
+	auto mymethod1 = [](int j) {return j * j; };
+	cout << mymethod1(20) << endl;
+
+	function<int(int)> mymethod2 = [](int k) {return k + 10; };
+	cout << mymethod2(35) << endl;
+}

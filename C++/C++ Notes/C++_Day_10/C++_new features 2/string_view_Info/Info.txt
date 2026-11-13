@@ -1,0 +1,8 @@
+std::string_view is a feature introduced in C++17.
+
+
+string_view allows us to access an existing string without creating another copy of that string.
+
+string_view is simpler: It only stores a pointer to the underlying string and its length, making it a lighter, faster object to work with.
+
+Possible optimizations: The compiler may optimize string_view more efficiently than string because of its simplicity.

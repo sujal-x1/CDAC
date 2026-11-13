@@ -1,0 +1,31 @@
+/*
+string_view does not create a copy of the original string. 
+It simply provides a view of the existing character data.
+
+- Initially, s displays Tina.
+
+- When we modify the first character of name from N to R, 
+the same underlying character data is modified ( Rina ).
+
+- Since s refers to that same data, it now displays Rina.
+
+Important: A string_view does not own the character data. 
+The original string must remain alive,and its storage 
+must not be invalidated, while we use the view.
+
+*/
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    string name = "Tina";
+
+    string_view s = name;
+
+    cout << s << endl;
+
+    name[0] = 'R';
+
+    cout << s << endl;
+}

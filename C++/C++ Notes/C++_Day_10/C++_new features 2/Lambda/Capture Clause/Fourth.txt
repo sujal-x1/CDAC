@@ -1,0 +1,43 @@
+// Lambda Closure by multiple values
+
+
+/*
+
+compiler generated class:
+
+class GeneratedClass
+{
+private:
+    int a;
+    int b;
+    int c;
+
+public:
+    GeneratedClass(int x, int y, int z)
+    {
+        a = x;
+        b = y;
+        c = z;
+    }
+
+    void operator()() const
+    {
+        cout << a << "\t" << b << "\t" << c << endl;
+    }
+};
+
+*/
+
+
+#include<iostream>
+using namespace std;
+
+
+int main()
+{
+	int a = 10,b=20,c=30;
+
+	auto mymethod = [a, b, c]() {cout << a << "\t" << b << "\t" << c << endl; };
+	mymethod();
+
+}

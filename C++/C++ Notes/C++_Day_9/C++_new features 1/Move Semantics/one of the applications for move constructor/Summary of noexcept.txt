@@ -1,0 +1,2 @@
+noexcept becomes relevant when a vector needs to relocate existing elements during reallocation. 
+Using reserve(2) prevents that reallocation for these two insertions, so it (reserve method) removes the situation in which the difference would normally be observed.

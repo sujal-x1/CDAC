@@ -1,0 +1,24 @@
+#include <iostream>
+using namespace std;
+
+// Legacy API function that doesn't use 'const' 
+// but does NOT modify data
+
+void legacyPrintFunction(int* data) {
+    cout << "Data value: " << *data << endl;
+}
+
+int main() {
+    const int constantValue = 42;
+
+    legacyPrintFunction(&constantValue); // Compile Error! 
+    // Type mismatch.
+
+    // Safe: We cast away const to match the signature, 
+    // knowing the function won't attempt to change the value.
+
+    int* mutablePtr = const_cast<int*>(&constantValue);
+    legacyPrintFunction(mutablePtr);
+
+    return 0;
+}

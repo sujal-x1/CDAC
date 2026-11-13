@@ -1,0 +1,84 @@
+/*
+Sometimes we have to specialize template for particular data type
+
+Template specialization in C++ allows you to define different implementations for a template based on the type of the template parameter. This is useful when you need to handle different data types in a way that is specific to those types, while still maintaining the benefits of using templates.
+*/
+
+/*
+
+in the following example , if we write
+
+void print(int value) {}
+
+instead of 
+
+template <>
+void print<int>(int value) {
+    cout << "Specialized template for int: " << value << endl;
+}
+
+it will not be "template specialization"  it will be just a simple print function.
+
+
+
+The real difference is not in output — it is in relationship.
+
+print(int)
+
+is just a separate normal overloaded function.
+
+It has no connection with template logic.
+
+print<int>
+
+is still part of template family.
+
+It means:
+
+“For this template, use a special implementation when type is int.”
+
+So the real advantage of specialization is:
+
+It lets you customize behavior for one specific type while still staying inside template system.
+
+That matters when generic code, template deduction, and template-based design are involved.
+
+Simple teaching line
+print(int) = separate ordinary function
+print<int> = special case of same generic template family
+
+So output may look same, but design intent is different.
+
+
+*/
+
+
+#include <iostream>
+using namespace std;
+
+// Primary template
+template <typename T>
+void print(T value) {
+    cout << "General template: " << value << endl;
+}
+
+// Full specialization for int
+template <>
+void print<int>(int value) {
+    cout << "Specialized template for int: " << value << endl;
+}
+
+int main() {
+    print(5);      // Will call the specialized version for int
+    print(3.14);   // Will call the general template version
+
+    return 0;
+}
+
+
+/*
+
+How Specialization still maintains benefits of template?
+
+The primary template [ void print(T value) ] still handles all types generically, and you're not manually writing separate functions for every possible type.
+The specialized template for int [void print<int>(int value)]  is just an optimization or customization, but the general template still works for any type other than int. You don't lose the flexibility of using the template with other types like double, char, etc.

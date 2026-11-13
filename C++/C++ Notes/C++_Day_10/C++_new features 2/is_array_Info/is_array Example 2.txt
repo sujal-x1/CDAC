@@ -1,0 +1,27 @@
+#include <iostream>
+#include <type_traits>
+using namespace std;
+
+template <class T>
+void check(T& obj)
+{
+    if (is_array<T>::value)
+    {
+        cout << "It is an array" << endl;
+    }
+    else
+    {
+        cout << "It is not an array" << endl;
+    }
+}
+
+int main()
+{
+    int arr[5] = { 10, 20, 30, 40, 50 };
+    int num = 100;
+
+    check(arr);
+    check(num);
+
+    return 0;
+}
