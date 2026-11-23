@@ -1,4 +1,5 @@
 {
   "cssTheme": "Cyber",
-  "textFontFamily": "Ebrima"
+  "textFontFamily": "Ebrima",
+  "showRibbon": true
 }

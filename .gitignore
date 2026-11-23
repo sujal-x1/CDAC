@@ -38,3 +38,67 @@ x86/
 
 # Build logs
 *.log
+
+# ==============================
+# .NET / C# ADDITIONAL
+# ==============================
+
+# Build artifacts
+artifacts/
+[Ll]ogs/
+[Dd]ebugPublic/
+[Rr]eleases/
+*.cache
+*.tmp
+
+# Visual Studio user-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# Visual Studio Code
+.history/
+*.code-workspace
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# NuGet generated packages
+*.nupkg
+*.snupkg
+**/packages/
+
+# Test results
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+[Bb]uild[Ll]og.*
+
+# Generated code
+Generated_Code/
+Generated\ Files/
+
+# Database files
+*.mdf
+*.ldf
+*.ndf
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+secrets.json
+
+# Backup files
+*.bak
+*.orig
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini

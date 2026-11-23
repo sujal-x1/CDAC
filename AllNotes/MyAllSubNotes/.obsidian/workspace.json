@@ -55,12 +55,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "C++/Untitled.md",
+                "file": "dotNet/Day 2.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Untitled"
+              "title": "Day 2"
             }
           }
         ],
@@ -231,10 +231,13 @@
       "bases:Create new base": false
     }
   },
-  "active": "fc0c23d76194b9e9",
+  "active": "2de017f62e098c37",
   "lastOpenFiles": [
-    "DSA_module/Day_2.md",
+    "dotNet/day_one!.md",
+    "dotNet/Day 2.md",
     "C++/Untitled.md",
+    "dotNet",
+    "DSA_module/Day_2.md",
     "C++",
     "DSA_module/DAY_ONE!.md",
     "DSA_module/pre req.md",
@@ -263,8 +266,6 @@
     "Web_technologies/Day_10.md",
     "Web_technologies/Day_7.md",
     "Web_technologies/learnings.md",
-    "Web_technologies/ViVa.md",
-    "Web_technologies/Day_4.md",
     "Web_technologies/Viva",
     "Web_technologies/vidnotes",
     "Web_technologies"

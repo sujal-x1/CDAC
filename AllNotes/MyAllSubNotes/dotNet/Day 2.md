@@ -1,0 +1,3 @@
+- Console is static class
+- TryParse to safely parse
+- .getType() to get type of data and .getType().BaseType to get the parent class
