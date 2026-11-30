@@ -55,12 +55,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "dotNet/Day 6.md",
+                "file": "dotNet/Day 8.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Day 6"
+              "title": "Day 8"
             }
           }
         ],
@@ -231,10 +231,12 @@
       "bases:Create new base": false
     }
   },
-  "active": "fc0c23d76194b9e9",
+  "active": "2de017f62e098c37",
   "lastOpenFiles": [
-    "dotNet/Day 2.md",
     "dotNet/Day 6.md",
+    "dotNet/Day 7.md",
+    "dotNet/Day 8.md",
+    "dotNet/Day 2.md",
     "dotNet/Day 5.md",
     "dotNet/Day 4.md",
     "dotNet/Day 3.md",
@@ -264,8 +266,6 @@
     "Web_technologies/Day_6.md",
     "Web_technologies/DAy_14.md",
     "Web_technologies/Day_13.md",
-    "Web_technologies/labTEST.md",
-    "Web_technologies/DAy_12.md",
     "Web_technologies/Viva",
     "Web_technologies/vidnotes",
     "Web_technologies"
